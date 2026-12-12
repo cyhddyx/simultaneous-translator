@@ -8,6 +8,7 @@ import {
   X,
 } from "./PixelIcons";
 import { captionStatusLabel, formatCaptionTime } from "./snapshot";
+import { ArchiveArt } from "./PixelArt";
 import {
   captionDateKey,
   captionClockRange,
@@ -208,7 +209,7 @@ export function HistoryDialog({
           </div>
         ) : (
           <div className="history-dialog__empty">
-            <CalendarDays size={30} aria-hidden="true" />
+            <ArchiveArt />
             <strong>还没有保存的会话记录</strong>
             <span>完成同传后，字幕会自动按日期保存在这里。</span>
           </div>

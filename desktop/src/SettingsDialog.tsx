@@ -21,6 +21,7 @@ import { translatorApi } from "./tauri";
 import { ApiKeyHelpLink } from "./ApiKeyHelpLink";
 import { AudioDeviceTestWizard } from "./AudioDeviceTestWizard";
 import { AppUpdateSection } from "./AppUpdate";
+import { RobotDesk, SettingsArt } from "./PixelArt";
 import type { AppUpdateController } from "./useAppUpdate";
 import { VirtualMicrophoneSection } from "./VirtualMicrophoneSection";
 import { findTranslationLanguage, outputLanguageError, outputLanguages } from "./translationLanguages";
@@ -736,6 +737,7 @@ export function SettingsDialog({
       >
         <header className="settings-dialog__header">
           <h2 id="settings-title">{inSetup ? "首次配置向导" : "设置"}</h2>
+          <SettingsArt section={inSetup ? "setup" : section} />
           <button
             className="icon-button"
             type="button"
@@ -748,6 +750,7 @@ export function SettingsDialog({
           </button>
         </header>
         <div className="settings-dialog__body">
+          <RobotDesk />
           {inSetup ? (
             <ol className="setup-steps" aria-label="配置步骤">
               {["获取密钥", "填写并保存"].map((label, index) => (

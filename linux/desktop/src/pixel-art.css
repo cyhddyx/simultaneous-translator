@@ -1,0 +1,138 @@
+/* All sprites inherit the window palette. No animation is required for legibility. */
+.pixel-scene,
+.pixel-sticker,
+.pixel-settings,
+.pixel-archive,
+.pixel-wave {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.pixel-scene {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#28273d80 10%, #403969c9 49%, #745487 79%);
+  shape-rendering: crispEdges;
+}
+.pixel-scene svg { position: absolute; width: 100%; left: 0; }
+.pixel-scene .pixel-sky { top: 0; height: 78%; }
+.pixel-scene .pixel-planet { width: 22%; top: 6%; left: 73%; }
+.pixel-scene .pixel-city { bottom: 0; height: min(31%, 66cqw); }
+.pixel-scene .pixel-notes { top: 27%; display: none; }
+[data-phase="listening"] .pixel-notes { display: block; }
+[data-phase="listening"] .pixel-beacon { fill: var(--pixel-lime); }
+[data-phase="error"] .pixel-beacon { fill: #ff8092; }
+.pixel-meteor { opacity: 0; }
+@container (max-height: 310px) {
+  .pixel-scene .pixel-planet { top: 4%; left: 78%; width: 18%; }
+}
+@container (max-width: 120px) {
+  .pixel-scene .pixel-planet { top: 3%; }
+  .pixel-scene .pixel-city { height: 27%; }
+  .app-shell--pixel .ambient-device-art { width: 82%; height: 71%; }
+}
+
+.caption-companion,
+.history-section__tape,
+.current-caption__source,
+.current-caption__translation { position: relative; }
+:is(.caption-companion, .history-section__tape) img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:is(.caption-companion, .history-section__tape) svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pixel-blink, .pixel-dots { opacity: 0; }
+.pixel-sticker {
+  position: absolute;
+  right: 16px;
+  top: calc(50% - 20px);
+  width: 84px;
+}
+.current-caption { container-type: inline-size; }
+@container (max-width: 315px) {
+  .pixel-sticker { display: none; }
+}
+.pixel-settings { width: 83px; height: 36px; margin-right: auto; }
+.settings-dialog__body { position: relative; container: settings-body / size; }
+.pixel-desk {
+  display: none;
+  position: absolute;
+  width: 144px;
+  left: 10px;
+  bottom: 16px;
+  pointer-events: none;
+}
+@media (min-width: 761px) {
+  @container settings-body (min-height: 445px) {
+    .pixel-desk { display: block; }
+  }
+}
+.pixel-archive { width: 100px; max-width: 100%; }
+.history-dialog__empty .pixel-archive { width: 190px; max-height: 20vh; margin-bottom: 8px; }
+@media (max-height: 460px) {
+  .history-dialog__empty .pixel-archive { display: none; }
+}
+@media (max-width: 380px) {
+  .settings-dialog--setup .pixel-settings { display: none; }
+}
+
+.pixel-wave { width: 100%; height: 100%; fill: #69567e; }
+.pixel-wave rect { transform-origin: center; }
+.pixel-wave[data-active="false"] rect { transform: scaleY(.26); }
+.pixel-wave[data-active="true"] { fill: #407d8c; --peak: .65; }
+.pixel-wave[data-transcribing="true"] { fill: var(--pixel-plum); --peak: 1; }
+
+@keyframes pixel-bob { to { transform: translateY(-4px); } }
+@keyframes pixel-twinkle { 50% { opacity: .22; } }
+@keyframes pixel-shoot {
+  0%, 84% { opacity: 0; transform: translate(26px, -7px); }
+  86%, 92% { opacity: 1; }
+  98%, 100% { opacity: 0; transform: translate(-29px, 8px); }
+}
+@keyframes pixel-water { to { transform: translateX(4px); } }
+@keyframes pixel-rise {
+  0%, 100% { opacity: 0; transform: translateY(10px); }
+  20%, 65% { opacity: 1; }
+  90% { opacity: 0; transform: translateY(-17px); }
+}
+@keyframes pixel-wink { 0%, 94%, 99%, 100% { opacity: 0; } 95% { opacity: 1; } }
+@keyframes pixel-revolve { to { transform: rotate(360deg); } }
+@keyframes pixel-level {
+  0%, 100% { transform: scaleY(.3); }
+  45% { transform: scaleY(var(--peak)); }
+  70% { transform: scaleY(.5); }
+}
+@keyframes pixel-pop { 50% { transform: translateY(-2px); } }
+@keyframes pixel-squint { 94%, 98% { transform: scaleY(1); } 95%, 97% { transform: scaleY(.25); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-glint { animation: pixel-twinkle 3.6s steps(4) infinite; }
+  .pixel-glint--late { animation-delay: -1.8s; }
+  .pixel-meteor { animation: pixel-shoot 12s steps(14) infinite; }
+  .pixel-ripple { animation: pixel-water 2.8s steps(4) infinite alternate; }
+  .pixel-beacon { animation: pixel-twinkle 2.4s steps(2) infinite; }
+  .pixel-notes path { animation: pixel-rise 3s steps(10) infinite; }
+  .pixel-notes path + path { animation-delay: -1.5s; }
+  .ambient-device-art { animation: pixel-bob 3s steps(4) infinite alternate; }
+  .pixel-blink { animation: pixel-wink 5.2s step-end infinite; }
+  .pixel-dots { opacity: 1; }
+  .pixel-dots rect { animation: pixel-twinkle 1.8s steps(3) infinite; }
+  .pixel-dots rect:nth-child(2) { animation-delay: .3s; }
+  .pixel-dots rect:nth-child(3) { animation-delay: .6s; }
+  .pixel-reel { animation: pixel-revolve 2.4s steps(12) infinite; }
+  .pixel-letter { animation: pixel-bob 2.6s steps(3) infinite alternate; }
+  .pixel-item { animation: pixel-pop .42s steps(2); }
+  .pixel-eyes { transform-box: fill-box; transform-origin: center; animation: pixel-squint 4s step-end infinite; }
+  .pixel-steam { animation: pixel-bob 2s steps(4) infinite alternate, pixel-twinkle 4s steps(4) infinite; }
+  .pixel-wave[data-active="true"] rect { animation: pixel-level .96s steps(4) infinite; }
+
+  /* Freeze the background while a modal is on top. */
+  .workspace[data-covered="true"] :is(.pixel-scene *, .ambient-device-art, .caption-companion *,
+    .pixel-wave *, .pixel-glint, .pixel-reel, .pixel-letter) { animation-play-state: paused; }
+}

@@ -14,7 +14,6 @@ import {
   CalendarDays,
   Headphones,
   LoaderCircle,
-  MessageSquareDashed,
   Mic,
   Radio,
   RefreshCw,
@@ -72,7 +71,9 @@ import {
   type TrayStatus,
   type TranslatorEvent,
 } from "./types";
-import { WaveformCanvas } from "./WaveformCanvas";
+import { PixelWaveform } from "./PixelWaveform";
+import { PixelScene } from "./PixelScene";
+import { ArchiveArt, CaptionBot, CaptionSticker, MemoryTape } from "./PixelArt";
 import {
   buildCaptionHistoryExport,
   mergeCaptionHistory,
@@ -664,7 +665,7 @@ export default function App() {
     <main className="app-shell app-shell--pixel">
       <ResizeHandles />
 
-      <div className="workspace">
+      <div className="workspace" data-covered={settingsOpen || historyOpen}>
         <aside className="ambient-panel" aria-label="同传会话">
           <header className="ambient-heading" data-tauri-drag-region>
             <div
@@ -691,6 +692,7 @@ export default function App() {
             className="ambient-visualizer-container"
             data-phase={phase}
           >
+            <PixelScene />
             <img
               className="ambient-device-art"
               src="/translator-console-pixel.png"
@@ -1010,9 +1012,9 @@ export default function App() {
                     <h2 id="caption-stage-title">实时翻译</h2>
                   </div>
                   <div className="waveform-wrap">
-                    <WaveformCanvas
+                    <PixelWaveform
                       active={phase === "listening"}
-                      strength={session.partialTranscript ? 0.9 : 0.36}
+                      transcribing={Boolean(session.partialTranscript)}
                     />
                   </div>
                 </div>
@@ -1040,26 +1042,18 @@ export default function App() {
                       </CaptionTail>
                     )}
                   </div>
-                  {showCaptionCompanion && (
-                    <img
-                      className="caption-companion"
-                      src="/decorations/translator-bot.png"
-                      alt=""
-                      width={144}
-                      height={217}
-                      draggable={false}
-                      aria-hidden="true"
-                    />
-                  )}
+                  {showCaptionCompanion && <CaptionBot />}
                 </div>
 
                 <div className="current-caption">
                   <div className="current-caption__source">
                     <span className="caption-label">原文</span>
+                    {showCaptionCompanion && <CaptionSticker />}
                     <CaptionTail lines={3}>{currentCaption?.sourceText ?? "等待语音输入"}</CaptionTail>
                   </div>
                   <div className="current-caption__translation">
                     <span className="caption-label">译文</span>
+                    {showCaptionCompanion && <CaptionSticker translated />}
                     {stageTranslationState ? (
                       <p className="translation-pending">
                         {currentCaption.status === "queued" ||
@@ -1102,15 +1096,7 @@ export default function App() {
                       </span>
                     </h2>
                   </div>
-                  <img
-                    className="history-section__tape"
-                    src="/decorations/memory-tape.png"
-                    alt=""
-                    width={224}
-                    height={143}
-                    draggable={false}
-                    aria-hidden="true"
-                  />
+                  <MemoryTape recording={phase === "listening"} />
                   <div className="history-actions">
                     <button
                       className="icon-button"
@@ -1176,9 +1162,7 @@ export default function App() {
                   </ol>
                 ) : (
                   <div className="history-empty">
-                    <span className="history-empty__icon" aria-hidden="true">
-                      <MessageSquareDashed size={22} />
-                    </span>
+                    <ArchiveArt />
                     <p className="history-empty__title">尚无字幕记录</p>
                   </div>
                 )}

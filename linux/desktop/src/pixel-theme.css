@@ -186,7 +186,8 @@
   width: 100%;
   height: 100%;
   min-height: 0;
-  padding: 26px 12px 22px;
+  container-type: size;
+  padding: 0;
   overflow: hidden;
   border: var(--pixel-line);
   background-color: #252634;
@@ -196,9 +197,9 @@
   transform: rotate(-1deg);
 }
 
-.app-shell--pixel .ambient-visualizer-container::before,
-.app-shell--pixel .ambient-visualizer-container::after {
+.app-shell--pixel .ambient-visualizer-container::before {
   position: absolute;
+  z-index: 1;
   color: #dceab1;
   font-family: var(--pixel-mono);
   font-size: 12px;
@@ -209,14 +210,12 @@
 .app-shell--pixel .ambient-visualizer-container::before {
   top: 10px; left: 12px; content: "PIXEL PLAYER / 01";
 }
-.app-shell--pixel .ambient-visualizer-container::after {
-  right: 12px; bottom: 8px; content: "ZH \2194 EN";
-}
 
 .app-shell--pixel .ambient-device-art {
+  position: absolute;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 76%;
+  height: 64%;
   min-height: 0;
   object-fit: contain;
   image-rendering: pixelated;
@@ -237,7 +236,8 @@
 }
 .app-shell--pixel .status-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .app-shell--pixel .status-tile {
-  gap: 8px;
+  position: relative;
+  gap: 5px;
   min-width: 0;
   min-height: 68px;
   padding: 9px 7px;
@@ -248,8 +248,8 @@
 .app-shell--pixel .status-tile:nth-child(3) { background: #e7f0f1; transform: rotate(-0.8deg); }
 .app-shell--pixel .status-tile:nth-child(4) { background: #ebe5f2; transform: translateY(3px); }
 .app-shell--pixel .status-tile__icon {
-  flex-basis: 24px;
-  width: 24px;
+  flex-basis: 18px;
+  width: 18px;
   height: 24px;
   color: var(--pixel-plum);
   border-radius: 0;
@@ -265,7 +265,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.app-shell--pixel .status-dot { width: 6px; height: 6px; border-radius: 0; box-shadow: none; }
+.app-shell--pixel .status-dot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 0; box-shadow: none; }
 
 /* Each scroll viewport is inset within its frame. The dock is a separate grid row. */
 .app-shell--pixel .translation-panel {
@@ -528,7 +528,6 @@
 .app-shell--pixel .caption-state { align-self: start; border-radius: 0; font-size: 12px; }
 .app-shell--pixel .caption-state--translated { color: #365020; background: #e5edcf; }
 .app-shell--pixel .history-empty { min-height: 96px; gap: 8px; border: 1px dashed #ac9db5; background: var(--pixel-white); }
-.app-shell--pixel .history-empty__icon { width: 28px; height: 28px; color: var(--pixel-plum); border-radius: 0; background: transparent; }
 .app-shell--pixel .history-empty__title { color: var(--pixel-muted); font-size: 12px; }
 
 .app-shell--pixel .session-controls {
@@ -563,7 +562,7 @@
   box-shadow: 3px 3px 0 #211a2e;
 }
 .app-shell--pixel .microphone-button.is-active { color: #4f2335; background: var(--pixel-pink); box-shadow: 3px 3px 0 #211a2e; }
-.app-shell--pixel .microphone-button:hover:not(:disabled) { color: var(--pixel-ink); background: #e0f3a7; transform: none; }
+.app-shell--pixel .microphone-button:hover:not(:disabled):not(.is-active) { color: var(--pixel-ink); background: #e0f3a7; transform: none; }
 
 /* Modal chrome stays in normal grid flow; only the inset panel can scroll. */
 .app-shell--pixel .modal-backdrop { padding: 24px; background: #241a32b3; backdrop-filter: blur(2px); }
@@ -839,7 +838,7 @@
 .app-shell--pixel .secret-input-wrap input { padding-right: 80px; }
 .app-shell--pixel :is(.runtime-notice, .runtime-error, .error-banner) { border-radius: 0; border-width: 1px; box-shadow: none; }
 
-/* Motion: first entry only; occasional dialogs fade/scale; controls respond to press. */
+/* Panel entry, dialogs and control feedback. */
 @keyframes pixel-panel-in {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
@@ -873,6 +872,11 @@
   .app-shell--pixel .translation-scroll { padding-right: 14px; padding-left: 12px; }
 }
 
+@media (min-width: 761px) and (max-width: 980px) {
+  .app-shell--pixel .status-tile { gap: 2px; padding-inline: 3px; }
+  .app-shell--pixel .status-tile__icon { flex-basis: 16px; width: 16px; }
+}
+
 @media (max-width: 760px) {
   .app-shell--pixel { padding: 6px; }
   .app-shell--pixel .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: 144px minmax(0, 1fr); }
@@ -888,9 +892,8 @@
   .app-shell--pixel .ambient-brand { width: 32px; height: 32px; flex-basis: 32px; }
   .app-shell--pixel .ambient-heading__copy { font-size: 12px; }
   .app-shell--pixel .ambient-heading__copy small { font-size: 12px; }
-  .app-shell--pixel .ambient-visualizer-container { grid-column: 2; grid-row: 1 / -1; padding: 18px 5px 13px; box-shadow: none; }
-  .app-shell--pixel .ambient-visualizer-container::before { top: 5px; left: 6px; font-size: 12px; content: "PLAYER / 01"; }
-  .app-shell--pixel .ambient-visualizer-container::after { right: 5px; bottom: 4px; font-size: 12px; }
+  .app-shell--pixel .ambient-visualizer-container { grid-column: 2; grid-row: 1 / -1; box-shadow: none; }
+  .app-shell--pixel .ambient-visualizer-container::before { content: none; }
   .app-shell--pixel .ambient-footer { grid-column: 1; grid-row: 2; }
   .app-shell--pixel .ambient-session-label { display: none; }
   .app-shell--pixel .status-tiles { gap: 6px 8px; }
@@ -990,9 +993,11 @@
   .app-shell--pixel .ambient-brand { width: 24px; height: 24px; flex-basis: 24px; }
   .app-shell--pixel .status-tile { min-height: 28px; padding-block: 2px; }
   .app-shell--pixel .status-tile__label { display: none; }
+  .app-shell--pixel .status-dot { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .app-shell--pixel :is(.status-dot, .spin, .session-chip__dot) { animation: none; }
   .app-shell--pixel :is(.caption-companion, .history-section__tape) { transition-duration: 120ms; }
   .app-shell--pixel :is(.ambient-panel, .translation-panel) { animation: none; opacity: 1; transform: none; }
   .app-shell--pixel :is(.button, .icon-button, .window-control, .microphone-button),
